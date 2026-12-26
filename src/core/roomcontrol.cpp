@@ -137,7 +137,7 @@ void Roomctrl::set_remotetemp(const uint8_t type, const uint8_t hc, const int16_
         return;
     }
 
-    if (remotetemp_[hc] != temp) {
+    if (remotetemp_[hc] != temp || type_[hc] != type) {
         send_time_[hc] = uuid::get_uptime() - SEND_INTERVAL; // send now
         sendtype_[hc]  = SendType::TEMP;
     }
